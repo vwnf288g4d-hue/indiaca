@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDIACA — PE Class Presentation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:   #FF6B35;
+      --secondary: #00D4FF;
+      --gold:      #FFD700;
+      --green:     #22C55E;
+      --bg:        #0a0a1a;
+      --glass:     rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* ── Fixed BG Canvas ───────────────────────────── */
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ──────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10,10,26,0.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-logo {
+      font-size: 1.4rem; font-weight: 900; letter-spacing: .15em;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: #94a3b8; text-decoration: none; font-size: .9rem; font-weight: 500;
+      letter-spacing: .05em; transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--secondary); }
+
+    /* ── PAGE WRAPPER ─────────────────────────────── */
+    .page { position: relative; z-index: 1; }
+
+    /* ── SECTIONS ─────────────────────────────────── */
+    section { position: relative; padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255,107,53,.4), transparent);
+      margin: 0 2rem;
+      position: relative; z-index: 1;
+    }
+
+    /* ── SECTION HEADING ──────────────────────────── */
+    .section-heading {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: .06em;
+      margin-bottom: 3rem;
+    }
+    .grad-orange {
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .grad-cyan {
+      background: linear-gradient(135deg, var(--secondary), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .grad-gold {
+      background: linear-gradient(135deg, var(--gold), #ff9800);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .grad-green {
+      background: linear-gradient(135deg, var(--green), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding-top: 5rem;
+      max-width: 100%;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: .4rem 1.2rem;
+      border-radius: 100px;
+      font-size: .8rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--primary);
+      border: 1px solid rgba(255,107,53,.5);
+      margin-bottom: 1.5rem;
+      animation: pulseBorder 2.5s ease-in-out infinite;
+    }
+    @keyframes pulseBorder {
+      0%,100% { box-shadow: 0 0 0 0 rgba(255,107,53,.4); }
+      50%      { box-shadow: 0 0 0 8px rgba(255,107,53,0); }
+    }
+
+    .shuttle-mini-wrap {
+      position: relative;
+      animation: floatY 3.5s ease-in-out infinite;
+      margin-bottom: .5rem;
+    }
+    @keyframes floatY {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-16px); }
+    }
+    #shuttle-mini { display: block; border-radius: 50%; }
+
+    .hero-title {
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 900;
+      letter-spacing: .12em;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--gold) 40%, var(--secondary) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: .6rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: #94a3b8; font-weight: 300; letter-spacing: .12em;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag {
+      padding: .35rem 1rem;
+      border-radius: 100px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .08em;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #cbd5e1;
+    }
+
+    .hero-due {
+      font-size: .85rem; color: #64748b; letter-spacing: .08em;
+      margin-bottom: 3rem;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;
+      margin-top: 1rem;
+    }
+    .stat-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.2rem 2rem;
+      min-width: 130px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2.4rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      display: block;
+    }
+    .stat-label { font-size: .75rem; color: #64748b; letter-spacing: .08em; margin-top: .2rem; }
+
+    .scroll-indicator {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      animation: bounce 2s ease-in-out infinite;
+      color: #475569; font-size: .75rem; letter-spacing: .1em;
+    }
+    .scroll-indicator svg { opacity: .5; }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── ORIGIN ───────────────────────────────────── */
+    .origin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      perspective: 1200px;
+    }
+    .origin-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      cursor: default;
+      transition: border-color .3s;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .origin-card:hover { border-color: rgba(255,107,53,.4); }
+    .origin-card .flag { font-size: 2.5rem; margin-bottom: .8rem; }
+    .origin-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: .6rem; }
+    .origin-card p { font-size: .9rem; color: #94a3b8; line-height: 1.6; }
+
+    .dyk-card {
+      background: linear-gradient(135deg, rgba(255,107,53,.1), rgba(0,212,255,.08));
+      border: 1px solid rgba(255,107,53,.3);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-top: 1rem;
+    }
+    .dyk-title { font-size: 1rem; font-weight: 700; color: var(--gold); letter-spacing: .08em; margin-bottom: 1rem; }
+    .dyk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; }
+    .dyk-item {
+      background: rgba(255,255,255,.04);
+      border-radius: 12px; padding: .75rem 1rem;
+      font-size: .85rem; color: #cbd5e1; line-height: 1.4;
+    }
+
+    /* ── RULES ────────────────────────────────────── */
+    .objective-card {
+      background: linear-gradient(135deg, rgba(0,212,255,.1), rgba(34,197,94,.08));
+      border: 1px solid rgba(0,212,255,.3);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .objective-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--secondary); margin-bottom: .6rem;
+    }
+    .objective-text { font-size: 1.05rem; color: #e2e8f0; line-height: 1.6; max-width: 700px; margin: 0 auto; }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      perspective: 1200px;
+    }
+    .rule-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      cursor: default;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color .3s;
+    }
+    .rule-card:hover { border-color: rgba(0,212,255,.3); }
+    .rule-number {
+      display: inline-block;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      color: #0a0a1a; font-weight: 900; font-size: .85rem;
+      line-height: 32px; text-align: center;
+      margin-bottom: .75rem;
+    }
+    .rule-card h3 { font-size: 1rem; font-weight: 700; color: #e2e8f0; margin-bottom: .4rem; }
+    .rule-card p  { font-size: .85rem; color: #94a3b8; line-height: 1.5; }
+
+    /* ── MODIFICATION ─────────────────────────────── */
+    .mod-tagline {
+      text-align: center;
+      font-size: 1rem; color: #94a3b8; line-height: 1.6;
+      max-width: 700px; margin: 0 auto 3rem;
+    }
+    .mod-tagline strong { color: var(--gold); }
+
+    /* CSS 3D Court */
+    .court-3d-wrap {
+      perspective: 1000px;
+      margin: 0 auto 3rem;
+      max-width: 700px;
+    }
+    .court-3d-inner {
+      transform: rotateX(40deg);
+      transform-style: preserve-3d;
+      transition: transform .5s ease;
+      background: #1a1a2e;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,.1);
+      position: relative;
+    }
+    .court-3d-wrap:hover .court-3d-inner {
+      transform: rotateX(30deg) rotateY(5deg);
+    }
+    .court-zones {
+      display: flex; height: 160px;
+      position: relative;
+    }
+    .court-zone {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: .3rem;
+    }
+    .zone-back  { background: linear-gradient(180deg, rgba(34,197,94,.35), rgba(34,197,94,.15)); }
+    .zone-mid   { background: linear-gradient(180deg, rgba(255,215,0,.35),  rgba(255,215,0,.15));  }
+    .zone-front { background: linear-gradient(180deg, rgba(255,107,53,.35), rgba(255,107,53,.15)); }
+    .zone-label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; color: rgba(255,255,255,.8); }
+    .zone-pts   { font-size: 1.4rem; font-weight: 900; }
+    .zone-back  .zone-pts { color: var(--green); }
+    .zone-mid   .zone-pts { color: var(--gold); }
+    .zone-front .zone-pts { color: var(--primary); }
+
+    /* net line */
+    .court-net {
+      position: absolute; top: 0; bottom: 0;
+      left: 50%; width: 3px;
+      background: rgba(255,255,255,.7);
+      transform: translateX(-50%);
+    }
+    .court-net::before {
+      content: 'NET';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-size: .6rem; font-weight: 700; letter-spacing: .1em;
+      color: rgba(255,255,255,.9);
+      background: rgba(10,10,26,.7);
+      padding: .15rem .4rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .court-footer {
+      text-align: center; font-size: .7rem; color: #64748b;
+      padding: .5rem; border-top: 1px solid rgba(255,255,255,.07);
+    }
+
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      perspective: 1200px;
+    }
+    .mod-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      cursor: default;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color .3s;
+    }
+    .mod-card:hover { border-color: rgba(255,215,0,.3); }
+    .mod-card .mod-icon { font-size: 2.2rem; margin-bottom: .8rem; }
+    .mod-card h3 { font-size: 1rem; font-weight: 700; color: var(--gold); margin-bottom: .5rem; }
+    .mod-card p  { font-size: .85rem; color: #94a3b8; line-height: 1.6; }
+
+    /* ── PRACTICE ─────────────────────────────────── */
+    .practice-timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+    .practice-timeline::before {
+      content: '';
+      position: absolute; left: 1rem; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary), var(--green));
+    }
+    .practice-step {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .step-icon {
+      position: absolute; left: -2.5rem; top: .8rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      background: rgba(10,10,26,.9);
+      border: 2px solid;
+      z-index: 2;
+    }
+    .step-1 .step-icon { border-color: var(--primary); }
+    .step-2 .step-icon { border-color: var(--secondary); }
+    .step-3 .step-icon { border-color: var(--green); }
+
+    .practice-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 1.8rem;
+    }
+    .step-meta {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem;
+    }
+    .step-phase {
+      font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: .25rem .75rem; border-radius: 100px;
+    }
+    .step-1 .step-phase { background: rgba(255,107,53,.2); color: var(--primary); }
+    .step-2 .step-phase { background: rgba(0,212,255,.2);  color: var(--secondary); }
+    .step-3 .step-phase { background: rgba(34,197,94,.2);  color: var(--green); }
+    .step-duration { font-size: .8rem; color: #64748b; }
+    .practice-card h3 { font-size: 1.15rem; font-weight: 700; color: #e2e8f0; margin-bottom: .4rem; }
+    .practice-card .step-subtitle { font-size: .8rem; color: #64748b; font-weight: 600; margin-bottom: .8rem; letter-spacing: .06em; }
+    .practice-card p  { font-size: .88rem; color: #94a3b8; line-height: 1.6; }
+    .practice-card ul {
+      margin-top: .6rem; padding-left: 1.2rem;
+      font-size: .85rem; color: #94a3b8; line-height: 1.8;
+    }
+
+    /* Time bar */
+    .time-bar-wrap { margin-top: 2.5rem; }
+    .time-bar-label { font-size: .8rem; color: #64748b; letter-spacing: .08em; margin-bottom: .6rem; }
+    .time-bar {
+      display: flex; border-radius: 12px; overflow: hidden; height: 40px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--glass-border);
+    }
+    .time-seg {
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 700; letter-spacing: .06em; color: #0a0a1a;
+      transform-origin: left center;
+      transform: scaleX(0);
+      overflow: hidden; white-space: nowrap;
+    }
+    .seg-warmup { flex: 3; background: linear-gradient(90deg, var(--primary), #ff9533); }
+    .seg-skill  { flex: 4; background: linear-gradient(90deg, var(--secondary), #00b8e0); }
+    .seg-game   { flex: 7; background: linear-gradient(90deg, var(--green), #16a34a); }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 3rem 2rem;
+      border-top: 1px solid var(--glass-border);
+    }
+    .footer-logo {
+      font-size: 2rem; font-weight: 900; letter-spacing: .2em;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: .6rem;
+    }
+    footer p { font-size: .8rem; color: #334155; letter-spacing: .06em; }
+
+    /* ── REVEAL CLASSES ───────────────────────────── */
+    .reveal, .reveal-left { opacity: 0; }
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 640px) {
+      nav { padding: .75rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: .78rem; }
+      section { padding: 4rem 1.2rem; }
+      .practice-timeline { padding-left: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background Three.js Canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">INDIACA</div>
+  <ul class="nav-links">
+    <li><a href="#origin">Origin</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#modification">Modification</a></li>
+    <li><a href="#practice">Practice</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SLIDE 1 · HERO                                   -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-badge">PE Class Presentation &bull; 16.6.2026</div>
+
+    <div class="shuttle-mini-wrap">
+      <canvas id="shuttle-mini" width="200" height="200"></canvas>
+    </div>
+
+    <h1 class="hero-title">INDIACA</h1>
+    <p class="hero-subtitle">A Flying Feather for PE Class</p>
+
+    <div class="hero-tags">
+      <span class="hero-tag">&#127758; Origin</span>
+      <span class="hero-tag">&#128203; Rules</span>
+      <span class="hero-tag">&#10024; Modification</span>
+      <span class="hero-tag">&#9201; Practice Plan</span>
+    </div>
+    <p class="hero-due">Due: 16.6.2026</p>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-number" id="stat-countries">0</span>
+        <span class="stat-label">COUNTRIES</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="stat-players">0</span>
+        <span class="stat-label">PLAYERS/TEAM</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="stat-points">0</span>
+        <span class="stat-label">POINTS TO WIN</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="stat-sets">0</span>
+        <span class="stat-label">BEST-OF SETS</span>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      SCROLL
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SLIDE 2 · ORIGIN                                 -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section id="origin">
+    <h2 class="section-heading reveal">
+      <span class="grad-orange">&#127758; ORIGIN</span> &amp; CULTURAL BACKGROUND
+    </h2>
+
+    <div class="origin-grid">
+      <div class="origin-card">
+        <div class="flag">&#127463;&#127479;</div>
+        <h3>Brazil &#8212; Where It Started</h3>
+        <p>Indiaca originated in Brazil and is inspired by indigenous feather-ball games played by South American tribes for centuries.</p>
+      </div>
+      <div class="origin-card">
+        <div class="flag">&#127465;&#127466;</div>
+        <h3>Early 20th Century</h3>
+        <p>German sports educators discovered the game in the early 1900s and brought it to Europe, where it quickly spread through school PE programs.</p>
+      </div>
+      <div class="origin-card">
+        <div class="flag">&#127760;</div>
+        <h3>Global Spread</h3>
+        <p>Today Indiaca is played in over 30 countries. It became especially popular in Germany and Central Europe as a recreational and school sport.</p>
+      </div>
+    </div>
+
+    <div class="dyk-card reveal">
+      <div class="dyk-title">&#128161; DID YOU KNOW?</div>
+      <div class="dyk-grid">
+        <div class="dyk-item">&#129398; &#8220;Indiaca&#8221; means <strong>feather bird</strong> in Portuguese</div>
+        <div class="dyk-item">&#127764; The shuttlecock has <strong>4&#8211;6 feathers</strong> attached to a leather disc</div>
+        <div class="dyk-item">&#127960; Can be played <strong>indoors or outdoors</strong></div>
+        <div class="dyk-item">&#9995; You hit it only with the <strong>back of your hand!</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SLIDE 3 · RULES                                  -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section id="rules">
+    <h2 class="section-heading reveal">
+      <span class="grad-cyan">&#128203; MAIN RULES</span> &amp; HOW TO PLAY
+    </h2>
+
+    <div class="objective-card reveal">
+      <div class="objective-label">OBJECTIVE</div>
+      <p class="objective-text">Keep the Indiaca (feather shuttlecock) in the air and send it over the net into the opposing team&#8217;s half. Don&#8217;t let it touch the ground on your side!</p>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-number">1</div>
+        <h3>Teams</h3>
+        <p>2 teams of 3&#8211;6 players each, on opposite sides of a net (volleyball height).</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-number">2</div>
+        <h3>Serving</h3>
+        <p>Serve by tossing the Indiaca up and hitting it with the back of the hand over the net.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-number">3</div>
+        <h3>Hits Per Side</h3>
+        <p>Each team may hit the Indiaca up to <strong style="color:var(--gold)">3 times</strong> before sending it over.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-number">4</div>
+        <h3>Scoring</h3>
+        <p>A point is won when the Indiaca lands in the opponent&#8217;s court or they make an error.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-number">5</div>
+        <h3>Touching</h3>
+        <p>You <strong style="color:var(--primary)">MUST</strong> use the back of your hand only &#8212; no palms, no other body parts!</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-number">6</div>
+        <h3>Winning</h3>
+        <p>First team to 15 points (with a 2-point lead) wins the set. Best of 3 sets.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SLIDE 4 · MODIFICATION                           -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section id="modification">
+    <h2 class="section-heading reveal">
+      <span class="grad-gold">&#10024; CREATIVE MODIFICATION</span>
+    </h2>
+    <h3 style="text-align:center;font-size:1.1rem;color:#94a3b8;margin-top:-.5rem;margin-bottom:1rem;letter-spacing:.06em" class="reveal">
+      &#8220;Zones &amp; Roles&#8221; Indiaca
+    </h3>
+
+    <p class="mod-tagline reveal">
+      Divide the court into <strong>3 coloured zones</strong> and give every player a special role &mdash; making the game more inclusive, tactical, and fun for all skill levels.
+    </p>
+
+    <!-- CSS 3D Court -->
+    <div class="court-3d-wrap">
+      <div class="court-3d-inner">
+        <div class="court-zones">
+          <div class="court-zone zone-back">
+            <span class="zone-label">BACK ZONE</span>
+            <span class="zone-pts">2 pts</span>
+          </div>
+          <div class="court-zone zone-mid">
+            <span class="zone-label">MID ZONE</span>
+            <span class="zone-pts">1 pt</span>
+          </div>
+          <div class="court-net"></div>
+          <div class="court-zone zone-mid">
+            <span class="zone-label">MID ZONE</span>
+            <span class="zone-pts">1 pt</span>
+          </div>
+          <div class="court-zone zone-back">
+            <span class="zone-label">BACK ZONE</span>
+            <span class="zone-pts">2 pts</span>
+          </div>
+        </div>
+        <div class="court-footer">&#x2193; Hover to tilt &bull; Back Zone = 2 pts &bull; Mid = 1 pt &bull; Front = 0 pts</div>
+      </div>
+    </div>
+
+    <div class="mod-grid">
+      <div class="mod-card">
+        <div class="mod-icon">&#127951;</div>
+        <h3>Zone Scoring</h3>
+        <p>Court split into 3 zones (Front, Mid, Back). <strong style="color:var(--green)">Back zone = 2 pts</strong>, <strong style="color:var(--gold)">Mid = 1 pt</strong>, <strong style="color:var(--primary)">Front = 0 pts</strong>. Encourages deeper play and strategic placement.</p>
+      </div>
+      <div class="mod-card">
+        <div class="mod-icon">&#127918;</div>
+        <h3>Special Roles</h3>
+        <p>Each team has a <strong style="color:var(--secondary)">Setter</strong> (must touch 2nd hit), a <strong style="color:var(--gold)">Floater</strong> (can move freely), and <strong style="color:var(--green)">Defenders</strong>. Roles rotate every 5 points, keeping everyone engaged.</p>
+      </div>
+      <div class="mod-card">
+        <div class="mod-icon">&#129408;</div>
+        <h3>Softer Shuttlecock</h3>
+        <p>Use a foam-tipped Indiaca for beginners. Reduces fear, allows more rallies, and keeps everyone involved regardless of skill level.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SLIDE 5 · PRACTICE PLAN                          -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section id="practice">
+    <h2 class="section-heading reveal">
+      <span class="grad-green">&#9201; PRACTICE PLAN</span>
+      <span style="font-size:.6em;color:#64748b;font-weight:400;display:block;margin-top:.3rem;letter-spacing:.1em">10&#8211;15 MINUTES</span>
+    </h2>
+
+    <div class="practice-timeline">
+
+      <!-- Phase 1 -->
+      <div class="practice-step step-1 reveal-left">
+        <div class="step-icon">&#128293;</div>
+        <div class="practice-card">
+          <div class="step-meta">
+            <span class="step-phase">Phase 1</span>
+            <span class="step-duration">&#9201; 3 min</span>
+          </div>
+          <h3>WARM-UP</h3>
+          <p class="step-subtitle">Feather Keep-Up Circle</p>
+          <p>Class stands in a big circle. One Indiaca is passed around using ONLY the back of the hand. Goal: keep it airborne &#8212; count how many touches before it drops!</p>
+          <ul>
+            <li>Gradually speed up the circle</li>
+            <li>Switch direction every 30 sec</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="practice-step step-2 reveal-left">
+        <div class="step-icon">&#127919;</div>
+        <div class="practice-card">
+          <div class="step-meta">
+            <span class="step-phase">Phase 2</span>
+            <span class="step-duration">&#9201; 4 min</span>
+          </div>
+          <h3>SKILL DRILL</h3>
+          <p class="step-subtitle">Bump &amp; Send (Pairs Drill)</p>
+          <p>Partners stand 3 m apart with no net. Person A tosses; Person B bumps it BACK with back of hand. After 5 successful rallies, step back 1 m further.</p>
+          <ul>
+            <li>Focus: flat wrist, watch the shuttlecock</li>
+            <li>Gentle touch &#8212; control over power!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="practice-step step-3 reveal-left">
+        <div class="step-icon">&#127942;</div>
+        <div class="practice-card">
+          <div class="step-meta">
+            <span class="step-phase">Phase 3</span>
+            <span class="step-duration">&#9201; 7 min</span>
+          </div>
+          <h3>GAME SESSION</h3>
+          <p class="step-subtitle">Zones &amp; Roles Indiaca</p>
+          <p>Split class into teams of 4. Two courts run simultaneously. Apply the Zones &amp; Roles modification.</p>
+          <ul>
+            <li>Play to 10 points</li>
+            <li>Roles rotate every 5 points</li>
+            <li>Debrief: What did you find tricky? What worked well?</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Time Bar -->
+    <div class="time-bar-wrap reveal">
+      <p class="time-bar-label">TIME DISTRIBUTION</p>
+      <div class="time-bar">
+        <div class="time-seg seg-warmup">&#128293; WARM-UP 3 min</div>
+        <div class="time-seg seg-skill">&#127919; SKILL DRILL 4 min</div>
+        <div class="time-seg seg-game">&#127942; GAME SESSION 7 min</div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">INDIACA</div>
+    <p>A Flying Feather Sport &bull; PE Class Presentation &bull; &copy; 2026</p>
+  </footer>
+
+</div><!-- /.page -->
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SCRIPTS                                            -->
+<!-- ══════════════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+// ─────────────────────────────────────────────────────────────────
+// GSAP SETUP
+// ─────────────────────────────────────────────────────────────────
+gsap.registerPlugin(ScrollTrigger);
+
+// ─────────────────────────────────────────────────────────────────
+// SHARED SHUTTLECOCK FACTORY
+// Creates a 3D shuttlecock group and adds it to the given scene.
+// Returns the group so the caller can position/animate it.
+// ─────────────────────────────────────────────────────────────────
+function createShuttlecock(scene, scale) {
+  scale = (scale !== undefined) ? scale : 1;
+  var group = new THREE.Group();
+
+  // Leather disc base
+  var discGeo = new THREE.CylinderGeometry(0.5 * scale, 0.5 * scale, 0.14 * scale, 32);
+  var discMat = new THREE.MeshPhongMaterial({ color: 0x8B4513, shininess: 80 });
+  var disc = new THREE.Mesh(discGeo, discMat);
+  group.add(disc);
+
+  // 5 feathers in alternating cyan / gold colours
+  var featherColors = [0x00D4FF, 0xFFD700, 0x00D4FF, 0xFFD700, 0xFF6B35];
+  for (var i = 0; i < 5; i++) {
+    var angle = (i / 5) * Math.PI * 2;
+    var fGeo = new THREE.ConeGeometry(0.09 * scale, 1.05 * scale, 6);
+    var fMat = new THREE.MeshPhongMaterial({
+      color: featherColors[i],
+      emissive: featherColors[i],
+      emissiveIntensity: 0.25,
+      transparent: true, opacity: 0.92
+    });
+    var feather = new THREE.Mesh(fGeo, fMat);
+    feather.position.set(
+      Math.sin(angle) * 0.26 * scale,
+      0.65 * scale,
+      Math.cos(angle) * 0.26 * scale
+    );
+    feather.rotation.z =  Math.sin(angle) * 0.38;
+    feather.rotation.x = -Math.cos(angle) * 0.38;
+    group.add(feather);
+  }
+
+  // Central stem
+  var stemGeo = new THREE.CylinderGeometry(0.045 * scale, 0.045 * scale, 0.55 * scale, 8);
+  var stemMat = new THREE.MeshPhongMaterial({ color: 0xD2691E });
+  var stem = new THREE.Mesh(stemGeo, stemMat);
+  stem.position.y = 0.38 * scale;
+  group.add(stem);
+
+  scene.add(group);
+  return group;
+}
+
+// ─────────────────────────────────────────────────────────────────
+// MINI HERO CANVAS
+// ─────────────────────────────────────────────────────────────────
+(function () {
+  var miniCanvas = document.getElementById('shuttle-mini');
+  var miniRenderer = new THREE.WebGLRenderer({ canvas: miniCanvas, antialias: true, alpha: true });
+  miniRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  miniRenderer.setSize(200, 200);
+  miniRenderer.setClearColor(0x000000, 0);
+
+  var miniScene  = new THREE.Scene();
+  var miniCamera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  miniCamera.position.set(0, 1.2, 4.5);
+  miniCamera.lookAt(0, 0.4, 0);
+
+  miniScene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+  var ptO = new THREE.PointLight(0xFF6B35, 2.5, 12);
+  ptO.position.set(2, 2, 2);
+  miniScene.add(ptO);
+
+  var ptC = new THREE.PointLight(0x00D4FF, 2.5, 12);
+  ptC.position.set(-2, 1, 2);
+  miniScene.add(ptC);
+
+  var miniShuttle = createShuttlecock(miniScene, 1.25);
+  var miniT = 0;
+
+  (function animMini() {
+    requestAnimationFrame(animMini);
+    miniT += 0.02;
+    miniShuttle.rotation.y += 0.022;
+    miniShuttle.position.y  = Math.sin(miniT) * 0.18;
+    miniRenderer.render(miniScene, miniCamera);
+  })();
+})();
+
+// ─────────────────────────────────────────────────────────────────
+// BACKGROUND THREE.JS SCENE
+// ─────────────────────────────────────────────────────────────────
+(function () {
+  var bgCanvas   = document.getElementById('bg-canvas');
+  var bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, antialias: false, alpha: true });
+  bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  bgRenderer.setSize(window.innerWidth, window.innerHeight);
+  bgRenderer.setClearColor(0x000000, 0);
+
+  var bgScene  = new THREE.Scene();
+  var bgCamera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 500);
+  bgCamera.position.set(0, 0, 30);
+
+  bgScene.add(new THREE.AmbientLight(0xffffff, 0.2));
+
+  // Orbiting point lights
+  var ptLightDefs = [
+    { color: 0xFF6B35, intensity: 3, distance: 80 },
+    { color: 0x00D4FF, intensity: 3, distance: 80 },
+    { color: 0xFFD700, intensity: 2, distance: 80 }
+  ];
+  var bgPtLights = ptLightDefs.map(function (d) {
+    var l = new THREE.PointLight(d.color, d.intensity, d.distance);
+    bgScene.add(l);
+    return l;
+  });
+
+  // ── Particle star field ────────────────────────────────────────
+  var NUM_STARS = 2000;
+  var starPos   = new Float32Array(NUM_STARS * 3);
+  var starCol   = new Float32Array(NUM_STARS * 3);
+  var palette   = [
+    new THREE.Color(0xFF6B35),
+    new THREE.Color(0x00D4FF),
+    new THREE.Color(0xFFD700),
+    new THREE.Color(0x22C55E),
+    new THREE.Color(0xffffff)
+  ];
+  for (var i = 0; i < NUM_STARS; i++) {
+    starPos[i * 3]     = (Math.random() - 0.5) * 300;
+    starPos[i * 3 + 1] = (Math.random() - 0.5) * 300;
+    starPos[i * 3 + 2] = (Math.random() - 0.5) * 300;
+    var sc = palette[Math.floor(Math.random() * palette.length)];
+    starCol[i * 3]     = sc.r;
+    starCol[i * 3 + 1] = sc.g;
+    starCol[i * 3 + 2] = sc.b;
+  }
+  var starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  starGeo.setAttribute('color',    new THREE.BufferAttribute(starCol, 3));
+  bgScene.add(new THREE.Points(starGeo,
+    new THREE.PointsMaterial({ size: 0.28, vertexColors: true, transparent: true, opacity: 0.75 })
+  ));
+
+  // ── Main hero shuttlecock ──────────────────────────────────────
+  var mainShuttle = createShuttlecock(bgScene, 3);
+  mainShuttle.position.set(9, 2, -2);
+
+  // ── Background mini shuttlecocks ──────────────────────────────
+  var bgShuttleData = [
+    { pos: [-13,  7, -10], scale: 1.1 },
+    { pos: [ 15, -4, -14], scale: 1.4 },
+    { pos: [-10, -9,  -6], scale: 0.9 },
+    { pos: [  6, 11, -12], scale: 1.2 },
+    { pos: [ -5,-13,  -7], scale: 1.0 }
+  ];
+  var bgShuttles = bgShuttleData.map(function (d) {
+    var s = createShuttlecock(bgScene, d.scale);
+    s.position.set(d.pos[0], d.pos[1], d.pos[2]);
+    return s;
+  });
+
+  // ── 3 Torus rings ─────────────────────────────────────────────
+  var torusConfigs = [
+    { R: 6,   r: 0.15, color: 0xFF6B35, posX: -9 },
+    { R: 4.5, r: 0.10, color: 0x00D4FF, posX:  0 },
+    { R: 5.5, r: 0.12, color: 0xFFD700, posX:  9 }
+  ];
+  var bgToruses = torusConfigs.map(function (d) {
+    var geo  = new THREE.TorusGeometry(d.R, d.r, 8, 60);
+    var mat  = new THREE.MeshBasicMaterial({ color: d.color, wireframe: true, transparent: true, opacity: 0.22 });
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(d.posX, -2, -18);
+    bgScene.add(mesh);
+    return mesh;
+  });
+
+  // ── 8 floating wireframe shapes ───────────────────────────────
+  var shapeData = [
+    { type: 'ico',  pos: [-15,  8, -22], col: 0xFF6B35 },
+    { type: 'oct',  pos: [ 13, -5, -20], col: 0x00D4FF },
+    { type: 'tet',  pos: [ -8,-10, -25], col: 0xFFD700 },
+    { type: 'ico',  pos: [ 18,  6, -28], col: 0x22C55E },
+    { type: 'oct',  pos: [-20,  0, -32], col: 0xFF6B35 },
+    { type: 'tet',  pos: [  5, 15, -30], col: 0x00D4FF },
+    { type: 'ico',  pos: [-12, 12, -17], col: 0xFFD700 },
+    { type: 'oct',  pos: [ 16,-13, -22], col: 0x22C55E }
+  ];
+  var bgShapes = shapeData.map(function (d) {
+    var geo;
+    if (d.type === 'ico') geo = new THREE.IcosahedronGeometry(1.3, 0);
+    else if (d.type === 'oct') geo = new THREE.OctahedronGeometry(1.1, 0);
+    else geo = new THREE.TetrahedronGeometry(1.2, 0);
+    var mat  = new THREE.MeshBasicMaterial({ color: d.col, wireframe: true, transparent: true, opacity: 0.18 });
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(d.pos[0], d.pos[1], d.pos[2]);
+    mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+    bgScene.add(mesh);
+    return mesh;
+  });
+
+  // ── Scroll tracking ───────────────────────────────────────────
+  var scrollY = 0;
+  window.addEventListener('scroll', function () { scrollY = window.scrollY; }, { passive: true });
+
+  // ── Resize ────────────────────────────────────────────────────
+  window.addEventListener('resize', function () {
+    bgCamera.aspect = window.innerWidth / window.innerHeight;
+    bgCamera.updateProjectionMatrix();
+    bgRenderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // ── Render loop ───────────────────────────────────────────────
+  var bgClock = new THREE.Clock();
+  (function animBg() {
+    requestAnimationFrame(animBg);
+    var t = bgClock.getElapsedTime();
+
+    // Orbit lights
+    bgPtLights[0].position.set( Math.sin(t * 0.50) * 22,  Math.cos(t * 0.30) * 11,  Math.sin(t * 0.40) * 16);
+    bgPtLights[1].position.set( Math.cos(t * 0.42) * 22,  Math.sin(t * 0.50) * 11,  Math.cos(t * 0.33) * 16);
+    bgPtLights[2].position.set( Math.sin(t * 0.36) * 16,  Math.cos(t * 0.60) * 13,  Math.sin(t * 0.52) * 11);
+
+    // Main shuttlecock
+    mainShuttle.rotation.y   += 0.016;
+    mainShuttle.rotation.x    = Math.sin(t * 0.42) * 0.22;
+    mainShuttle.position.y    = 2 + Math.sin(t * 0.62) * 1.2;
+
+    // Background shuttlecocks
+    bgShuttles.forEach(function (s, i) {
+      s.rotation.y  += 0.009 + i * 0.003;
+      s.rotation.x  += 0.005 + i * 0.001;
+      s.position.y  += Math.sin(t * 0.38 + i) * 0.008;
+    });
+
+    // Toruses
+    bgToruses.forEach(function (tor, i) {
+      tor.rotation.x += 0.007 + i * 0.002;
+      tor.rotation.y += 0.005 + i * 0.003;
+    });
+
+    // Floating shapes
+    bgShapes.forEach(function (s, i) {
+      s.rotation.x += 0.004 + i * 0.001;
+      s.rotation.y += 0.006 + i * 0.002;
+      s.position.y += Math.sin(t * 0.32 + i * 0.9) * 0.004;
+    });
+
+    // Scroll-based camera drift
+    var targetCamY = -(scrollY / Math.max(document.body.scrollHeight, 1)) * 28;
+    bgCamera.position.y += (targetCamY - bgCamera.position.y) * 0.05;
+    bgCamera.lookAt(0, bgCamera.position.y, 0);
+
+    bgRenderer.render(bgScene, bgCamera);
+  })();
+})();
+
+// ─────────────────────────────────────────────────────────────────
+// GSAP SCROLL ANIMATIONS
+// ─────────────────────────────────────────────────────────────────
+
+// Hero title parallax
+gsap.to('.hero-title', {
+  y: -100, ease: 'none',
+  scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 }
+});
+
+// Generic .reveal (opacity + y)
+gsap.utils.toArray('.reveal').forEach(function (el) {
+  gsap.fromTo(el,
+    { opacity: 0, y: 60 },
+    {
+      opacity: 1, y: 0, duration: 0.8, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+    }
+  );
+});
+
+// .reveal-left (opacity + x)
+gsap.utils.toArray('.reveal-left').forEach(function (el, i) {
+  gsap.fromTo(el,
+    { opacity: 0, x: -60 },
+    {
+      opacity: 1, x: 0, duration: 0.7, ease: 'power2.out', delay: i * 0.1,
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+    }
+  );
+});
+
+// Origin cards — staggered rotateY with back.out easing
+ScrollTrigger.create({
+  trigger: '.origin-grid', start: 'top 80%', once: true,
+  onEnter: function () {
+    gsap.utils.toArray('.origin-card').forEach(function (card, i) {
+      gsap.fromTo(card,
+        { opacity: 0, rotateY: -20, y: 40 },
+        { opacity: 1, rotateY: 0, y: 0, duration: 0.85, delay: i * 0.18, ease: 'back.out(1.7)' }
+      );
+    });
+  }
+});
+
+// Rule cards — stagger scale + y
+ScrollTrigger.create({
+  trigger: '.rules-grid', start: 'top 80%', once: true,
+  onEnter: function () {
+    gsap.utils.toArray('.rule-card').forEach(function (card, i) {
+      gsap.fromTo(card,
+        { opacity: 0, scale: 0.82, y: 32 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.7, delay: i * 0.1, ease: 'back.out(1.5)' }
+      );
+    });
+  }
+});
+
+// Mod cards — stagger rotateX
+ScrollTrigger.create({
+  trigger: '.mod-grid', start: 'top 80%', once: true,
+  onEnter: function () {
+    gsap.utils.toArray('.mod-card').forEach(function (card, i) {
+      gsap.fromTo(card,
+        { opacity: 0, rotateX: 20, y: 40 },
+        { opacity: 1, rotateX: 0, y: 0, duration: 0.82, delay: i * 0.18, ease: 'back.out(1.5)' }
+      );
+    });
+  }
+});
+
+// CSS 3D Court reveal
+ScrollTrigger.create({
+  trigger: '.court-3d-wrap', start: 'top 80%', once: true,
+  onEnter: function () {
+    gsap.fromTo('.court-3d-inner',
+      { rotateX: 80, opacity: 0, scale: 0.7 },
+      { rotateX: 40, opacity: 1, scale: 1, duration: 1.0, ease: 'power3.out' }
+    );
+  }
+});
+
+// Hero stats counter
+ScrollTrigger.create({
+  trigger: '.stats-row', start: 'top 90%', once: true,
+  onEnter: function () {
+    var targets = [
+      { id: 'stat-countries', val: 30 },
+      { id: 'stat-players',   val: 6  },
+      { id: 'stat-points',    val: 15 },
+      { id: 'stat-sets',      val: 3  }
+    ];
+    targets.forEach(function (t) {
+      var el  = document.getElementById(t.id);
+      var obj = { n: 0 };
+      gsap.to(obj, {
+        n: t.val, duration: 1.6, ease: 'power2.out', delay: 0.3,
+        onUpdate: function () { el.textContent = Math.round(obj.n); }
+      });
+    });
+  }
+});
+
+// Time bar segments
+ScrollTrigger.create({
+  trigger: '.time-bar', start: 'top 85%', once: true,
+  onEnter: function () {
+    gsap.to('.seg-warmup', { scaleX: 1, duration: 0.8, ease: 'power2.out', delay: 0.2 });
+    gsap.to('.seg-skill',  { scaleX: 1, duration: 0.8, ease: 'power2.out', delay: 0.4 });
+    gsap.to('.seg-game',   { scaleX: 1, duration: 0.8, ease: 'power2.out', delay: 0.6 });
+  }
+});
+
+// ─────────────────────────────────────────────────────────────────
+// 3D MOUSE TILT ON CARDS
+// ─────────────────────────────────────────────────────────────────
+function addMouseTilt(selector) {
+  document.querySelectorAll(selector).forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      var dx   = (e.clientX - (rect.left + rect.width  / 2)) / (rect.width  / 2);
+      var dy   = (e.clientY - (rect.top  + rect.height / 2)) / (rect.height / 2);
+      gsap.to(card, {
+        rotateX: -dy * 12, rotateY: dx * 12,
+        duration: 0.3, ease: 'power2.out',
+        transformPerspective: 900
+      });
+    });
+    card.addEventListener('mouseleave', function () {
+      gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.55, ease: 'power2.out' });
+    });
+  });
+}
+
+addMouseTilt('.origin-card');
+addMouseTilt('.rule-card');
+addMouseTilt('.mod-card');
+</script>
+</body>
+</html>
